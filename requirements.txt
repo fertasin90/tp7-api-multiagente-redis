@@ -1,0 +1,2 @@
+# Dependencias declaradas y fijadas en pyproject.toml.
+-e .

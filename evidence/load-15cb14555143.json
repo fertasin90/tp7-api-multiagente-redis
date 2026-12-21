@@ -1,0 +1,662 @@
+{
+  "batch_id": "load-15cb14555143",
+  "mode": "openai",
+  "concurrent_requests": 5,
+  "client_p95_end_to_end_ms": 18626.503500000013,
+  "client_p95_method": "nearest-rank; con n=5 coincide con el máximo; incluye cola y polling",
+  "jobs": [
+    {
+      "index": 1,
+      "job_id": "bfe3f868-8c5b-481c-b27c-e14e7535bfb6",
+      "status": "SUCCEEDED",
+      "submission_ms": 82.12140000000545,
+      "end_to_end_ms": 17824.6666,
+      "execution_ms": 17592.534800000067,
+      "trace_id": "a21d447e150458571269410fc3f143e7",
+      "usage": [
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 598,
+            "output_tokens": 77,
+            "total_tokens": 675,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "researcher",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 339,
+            "output_tokens": 17,
+            "total_tokens": 356,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "researcher",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 697,
+            "output_tokens": 286,
+            "total_tokens": 983,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 945,
+            "output_tokens": 86,
+            "total_tokens": 1031,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "analyst",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 707,
+            "output_tokens": 29,
+            "total_tokens": 736,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "analyst",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 1006,
+            "output_tokens": 179,
+            "total_tokens": 1185,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 1202,
+            "output_tokens": 73,
+            "total_tokens": 1275,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 1152
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "job_id": "5f04f3d5-9e0b-43c0-a02c-00788ed53f07",
+      "status": "SUCCEEDED",
+      "submission_ms": 29.25870000001396,
+      "end_to_end_ms": 17782.98969999992,
+      "execution_ms": 17733.609200000046,
+      "trace_id": "2bcacda30da921b60aac33f041b2334f",
+      "usage": [
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 598,
+            "output_tokens": 77,
+            "total_tokens": 675,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "researcher",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 339,
+            "output_tokens": 17,
+            "total_tokens": 356,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "researcher",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 697,
+            "output_tokens": 286,
+            "total_tokens": 983,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 945,
+            "output_tokens": 100,
+            "total_tokens": 1045,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "analyst",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 724,
+            "output_tokens": 29,
+            "total_tokens": 753,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "analyst",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 1023,
+            "output_tokens": 222,
+            "total_tokens": 1245,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 1202,
+            "output_tokens": 79,
+            "total_tokens": 1281,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 1152
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "job_id": "2584ddc4-b9a8-4c98-a3e2-c2bd0da768b1",
+      "status": "SUCCEEDED",
+      "submission_ms": 43.03870000001098,
+      "end_to_end_ms": 17782.39020000001,
+      "execution_ms": 17586.224600000038,
+      "trace_id": "7cfef87e7fc5f44d5956b1ab9fe9619e",
+      "usage": [
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 598,
+            "output_tokens": 77,
+            "total_tokens": 675,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "researcher",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 339,
+            "output_tokens": 17,
+            "total_tokens": 356,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "researcher",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 697,
+            "output_tokens": 292,
+            "total_tokens": 989,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 945,
+            "output_tokens": 86,
+            "total_tokens": 1031,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "analyst",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 707,
+            "output_tokens": 29,
+            "total_tokens": 736,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "analyst",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 1006,
+            "output_tokens": 188,
+            "total_tokens": 1194,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 1202,
+            "output_tokens": 73,
+            "total_tokens": 1275,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 1152
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "job_id": "4dc3a437-a2a5-4164-9ff9-9103eb4738d2",
+      "status": "SUCCEEDED",
+      "submission_ms": 41.27600000003895,
+      "end_to_end_ms": 18626.503500000013,
+      "execution_ms": 18404.10780000002,
+      "trace_id": "2fc11a7f98f4659dea93d2264a83f5b0",
+      "usage": [
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 598,
+            "output_tokens": 77,
+            "total_tokens": 675,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "researcher",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 339,
+            "output_tokens": 17,
+            "total_tokens": 356,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "researcher",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 697,
+            "output_tokens": 282,
+            "total_tokens": 979,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 945,
+            "output_tokens": 86,
+            "total_tokens": 1031,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "analyst",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 707,
+            "output_tokens": 29,
+            "total_tokens": 736,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "analyst",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 1006,
+            "output_tokens": 188,
+            "total_tokens": 1194,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 1202,
+            "output_tokens": 77,
+            "total_tokens": 1279,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 1152
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "job_id": "eb1beb40-a421-4828-bedc-951c7f44d81c",
+      "status": "SUCCEEDED",
+      "submission_ms": 42.15150000004542,
+      "end_to_end_ms": 17566.202599999997,
+      "execution_ms": 17382.656500000052,
+      "trace_id": "5445d69e696adda2e3198afa0f4cdcf2",
+      "usage": [
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 598,
+            "output_tokens": 77,
+            "total_tokens": 675,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "researcher",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 339,
+            "output_tokens": 17,
+            "total_tokens": 356,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "researcher",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 697,
+            "output_tokens": 271,
+            "total_tokens": 968,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 945,
+            "output_tokens": 86,
+            "total_tokens": 1031,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "analyst",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 707,
+            "output_tokens": 29,
+            "total_tokens": 736,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "analyst",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 1006,
+            "output_tokens": 179,
+            "total_tokens": 1185,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "role": "supervisor",
+          "model": "gpt-4o-mini-2024-07-18",
+          "tokens": {
+            "input_tokens": 1202,
+            "output_tokens": 81,
+            "total_tokens": 1283,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "dashboard_evidence_pending": true,
+  "note": "Las cinco tareas finalizaron y consumieron OpenAI, pero Phoenix rechazo la exportacion HTTP 401 antes de corregir su configuracion local. No es evidencia de monitoreo.",
+  "monitoring_export_failed": true
+}

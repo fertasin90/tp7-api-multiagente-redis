@@ -1,0 +1,151 @@
+{
+  "batch_id": "load-90c0e57dcecc",
+  "captured_at": "2026-12-21T20:14:36.131691+00:00",
+  "phoenix_project": "tp7-validacion-final",
+  "openai_calls_by_this_script": 0,
+  "note": "Valores consultados a Phoenix, sin alterarlos. No sustituyen las capturas del dashboard.",
+  "phoenix_metrics": {
+    "id": "UHJvamVjdDo3",
+    "name": "tp7-validacion-final",
+    "traceCount": 5,
+    "recordCount": 375,
+    "p95": 18345.1014,
+    "costSummary": {
+      "prompt": {
+        "tokens": 27506.0,
+        "cost": 0.0037803
+      },
+      "completion": {
+        "tokens": 3832.0,
+        "cost": 0.0022992
+      },
+      "total": {
+        "tokens": 31338.0,
+        "cost": 0.0060795
+      }
+    }
+  },
+  "executions": [
+    {
+      "job_id": "b0a2af33-0981-4bbc-8b79-b09f79eaf7db",
+      "traceId": "1926f054f1c00e07dcc881a0eb7ce8c4",
+      "latencyMs": 16811.028000000002,
+      "numSpans": 75,
+      "costSummary": {
+        "prompt": {
+          "tokens": 5464.0,
+          "cost": 0.0007331999999999999
+        },
+        "completion": {
+          "tokens": 758.0,
+          "cost": 0.0004548
+        },
+        "total": {
+          "tokens": 6222.0,
+          "cost": 0.0011879999999999998
+        }
+      }
+    },
+    {
+      "job_id": "5f8d29d8-c582-49ca-ac98-6a1946b0f565",
+      "traceId": "930afc1fdd4fc665981e4e7c3a96f9d4",
+      "latencyMs": 16843.485,
+      "numSpans": 75,
+      "costSummary": {
+        "prompt": {
+          "tokens": 5528.0,
+          "cost": 0.0008292
+        },
+        "completion": {
+          "tokens": 768.0,
+          "cost": 0.0004608
+        },
+        "total": {
+          "tokens": 6296.0,
+          "cost": 0.00129
+        }
+      }
+    },
+    {
+      "job_id": "05635062-45e6-46de-9f5a-eb59adcb55e4",
+      "traceId": "75d93d2dffbfd9bb4ba51e88dc518bca",
+      "latencyMs": 16413.25,
+      "numSpans": 75,
+      "costSummary": {
+        "prompt": {
+          "tokens": 5494.0,
+          "cost": 0.0007377
+        },
+        "completion": {
+          "tokens": 768.0,
+          "cost": 0.0004608
+        },
+        "total": {
+          "tokens": 6262.0,
+          "cost": 0.0011985
+        }
+      }
+    },
+    {
+      "job_id": "11470179-445d-4cb0-a6e8-40f934514e28",
+      "traceId": "8fa27c80513b6deac1e1003143fe702d",
+      "latencyMs": 18478.881999999998,
+      "numSpans": 75,
+      "costSummary": {
+        "prompt": {
+          "tokens": 5494.0,
+          "cost": 0.0007377
+        },
+        "completion": {
+          "tokens": 733.0,
+          "cost": 0.00043979999999999996
+        },
+        "total": {
+          "tokens": 6227.0,
+          "cost": 0.0011775
+        }
+      }
+    },
+    {
+      "job_id": "9fc2c122-3fe7-4112-a075-a9623465dbe2",
+      "traceId": "0dc0c2b987876ab6f74a0934ef5f0a3d",
+      "latencyMs": 17809.979,
+      "numSpans": 75,
+      "costSummary": {
+        "prompt": {
+          "tokens": 5526.0,
+          "cost": 0.0007425
+        },
+        "completion": {
+          "tokens": 805.0,
+          "cost": 0.000483
+        },
+        "total": {
+          "tokens": 6331.0,
+          "cost": 0.0012255
+        }
+      }
+    }
+  ],
+  "nodes_from_original_spans": {
+    "supervisor": {
+      "llm_calls": 15,
+      "prompt_tokens": 13725,
+      "completion_tokens": 1201,
+      "llm_ms_sum": 30977.505999999998
+    },
+    "researcher": {
+      "llm_calls": 10,
+      "prompt_tokens": 5180,
+      "completion_tokens": 1489,
+      "llm_ms_sum": 22975.667
+    },
+    "analyst": {
+      "llm_calls": 10,
+      "prompt_tokens": 8601,
+      "completion_tokens": 1142,
+      "llm_ms_sum": 25404.2
+    }
+  },
+  "node_latency_note": "Suma de duración de llamadas LLM de cada nodo en cinco trabajos concurrentes; no es tiempo fin a fin."
+}

@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.cache/
+.vscode/
+*.db
+*.db-*
+*.sqlite*
+build/
+dist/
+entrega_tp7.zip

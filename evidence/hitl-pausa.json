@@ -1,0 +1,22 @@
+{
+  "job_id": "7e62f0c1-4e92-4a1e-aa34-77c76a307639",
+  "status": "WAITING_APPROVAL",
+  "interrupt": {
+    "action": "create_simulated_reservation",
+    "job_id": "7e62f0c1-4e92-4a1e-aa34-77c76a307639",
+    "task": {
+      "zone": "CABA",
+      "shipments": 120,
+      "max_delivery_days": 3
+    },
+    "recommended_ids": [
+      "R-CABA"
+    ],
+    "message": "Esta operación crea una reserva de prueba en Redis. Requiere aprobación humana."
+  },
+  "approval_sent": false,
+  "note": "Pendiente de la decisión de la persona operadora; no se creó una reserva.",
+  "process_restart_verified": true,
+  "status_after_restart": "WAITING_APPROVAL",
+  "reservation_created_before_approval": false
+}

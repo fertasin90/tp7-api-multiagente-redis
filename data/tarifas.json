@@ -1,0 +1,14 @@
+{
+  "version": "ejercicio-2026-12-v1",
+  "fictional": true,
+  "currency": "ARS",
+  "scope": "Tarifas ficticias finales por envío estándar de hasta 1 kg. El abono se paga una vez por mes. No representan cotizaciones reales.",
+  "quotes": [
+    {"quote_id": "H-CABA", "provider": "Horizonte", "zone": "CABA", "unit_cents": 450000, "monthly_fee_cents": 0, "delivery_days": 3, "source": "data/fuentes/horizonte.md#caba", "excerpt": "CABA: $4.500,00 por envío; sin abono mensual; hasta 3 días hábiles desde el despacho."},
+    {"quote_id": "R-CABA", "provider": "Rápido Sur", "zone": "CABA", "unit_cents": 390000, "monthly_fee_cents": 6000000, "delivery_days": 2, "source": "data/fuentes/rapido_sur.md#caba", "excerpt": "CABA: $3.900,00 por envío más un abono mensual de $60.000,00; hasta 2 días hábiles desde el despacho."},
+    {"quote_id": "E-CABA", "provider": "EcoRuta", "zone": "CABA", "unit_cents": 360000, "monthly_fee_cents": 0, "delivery_days": 5, "source": "data/fuentes/ecoruta.md#caba", "excerpt": "CABA: $3.600,00 por envío; sin abono mensual; hasta 5 días hábiles desde el despacho."},
+    {"quote_id": "H-GBA", "provider": "Horizonte", "zone": "GBA", "unit_cents": 580000, "monthly_fee_cents": 0, "delivery_days": 4, "source": "data/fuentes/horizonte.md#gba", "excerpt": "GBA: $5.800,00 por envío; sin abono mensual; hasta 4 días hábiles desde el despacho."},
+    {"quote_id": "R-GBA", "provider": "Rápido Sur", "zone": "GBA", "unit_cents": 520000, "monthly_fee_cents": 6000000, "delivery_days": 3, "source": "data/fuentes/rapido_sur.md#gba", "excerpt": "GBA: $5.200,00 por envío más un abono mensual de $60.000,00; hasta 3 días hábiles desde el despacho."},
+    {"quote_id": "E-GBA", "provider": "EcoRuta", "zone": "GBA", "unit_cents": 480000, "monthly_fee_cents": 0, "delivery_days": 6, "source": "data/fuentes/ecoruta.md#gba", "excerpt": "GBA: $4.800,00 por envío; sin abono mensual; hasta 6 días hábiles desde el despacho."}
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "checked_at_utc": "2026-12-21T20:17:24.874515+00:00",
+  "stage": "runtime_verified_publication_pending",
+  "implementation_verified": true,
+  "ready_to_submit": false,
+  "pending": [
+    "Publicar repositorio público de GitHub"
+  ],
+  "python": "3.12.14",
+  "unit_tests": {
+    "discovered": 45,
+    "passed": 45,
+    "skipped": 0,
+    "failed": 0
+  },
+  "dependency_check": "pip check passed",
+  "secret_review": "59 public files scanned; private key and API_TOKEN absent; example values empty",
+  "real_redis": {
+    "verified": true,
+    "checkpoint_reopen_resume": true,
+    "http_pause_survives_process_restart": true
+  },
+  "hitl": {
+    "pending_human_job_id": "7e62f0c1-4e92-4a1e-aa34-77c76a307639",
+    "approval_sent": false,
+    "effect_before_approval": false,
+    "approval_rejection_and_idempotency_verified_in_tests": true
+  },
+  "docker": {
+    "redis": "redis:8.2.1",
+    "phoenix": "arizephoenix/phoenix:version-23.2.0",
+    "containers_running": true,
+    "api_image_built": true,
+    "api_image_offline_task_with_real_redis": "SUCCEEDED",
+    "bind_address": "127.0.0.1"
+  },
+  "dashboard": {
+    "received_traces_verified": true,
+    "real_five_request_load_run": true,
+    "cost_per_execution_screenshot": true,
+    "p95_screenshot": true,
+    "project": "tp7-validacion-final",
+    "final_batch": "load-90c0e57dcecc",
+    "phoenix_p95_ms": 18345.1014,
+    "phoenix_estimated_cost_final_batch_usd": 0.0060795
+  },
+  "paid_load_runs_this_stage": 3,
+  "paid_tasks_this_stage": 15,
+  "earlier_runs_note": "Primera: exportación 401. Segunda: polling HTTP mezclado con trazas. Tercera: corrida final con filtro verificado y evidencia completa.",
+  "clean_clone_install": "pending"
+}
