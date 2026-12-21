@@ -289,7 +289,8 @@ Lote **`load-90c0e57dcecc`**, proyecto Phoenix **`tp7-validacion-final`**:
 Los precios de esta tabla son los calculados por Phoenix, incluido el desglose
 de tokens cacheados cuando el proveedor lo informó; no son un presupuesto fijo
 ni una factura de OpenAI. El costo corresponde **solo a esta corrida final**.
-Se conservan los reportes de pruebas anteriores, identificados por otros lotes.
+Las corridas previas de depuración se conservan localmente en `.cache`, fuera
+de la entrega. La evidencia publicada identifica la corrida final.
 
 Las [capturas reales](screenshots/README.md) muestran las cinco ejecuciones,
 el costo por ejecución, su desglose y el p95. Phoenix redondea costos pequeños
@@ -313,6 +314,8 @@ El script solo lee Phoenix, verifica que el proyecto contiene exactamente las
 cinco trazas del reporte y conserva los valores calculados por la plataforma.
 Requiere que las trazas sigan presentes en el volumen local de Phoenix; los JSON
 y las capturas incluidos en el repositorio se pueden revisar sin ese volumen.
+Después de capturar la corrida final, la API local volvió al proyecto
+`tp7-orquestador` para que las pruebas posteriores no alteren ese tablero.
 
 ## Pruebas automatizadas
 
@@ -332,6 +335,13 @@ la integración con Redis real. `pip check` no encontró incompatibilidades.
 También se construyó la imagen de la API y se ejecutó dentro de ella una tarea
 offline completa con Redis real. La suite y esa prueba de Docker no consumen IA;
 la corrida de carga marcada `--real` sí consume OpenAI.
+
+Se verificó además un `git clone` del repositorio local en una carpeta limpia,
+sin `.env` ni la venv original. Se creó otro entorno, se instalaron las
+dependencias con `requirements-lock.txt` y pasaron las mismas **45 pruebas**,
+incluida Redis real, junto con `pip check`. El código probado fue el commit
+`2fab767`; los cambios posteriores documentan la verificación y ordenan evidencia.
+Una vez publicado, falta comprobar también el acceso al clon desde GitHub.
 
 Con Redis real levantado, ejecutar la integración adicional:
 

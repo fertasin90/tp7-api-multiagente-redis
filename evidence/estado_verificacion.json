@@ -1,10 +1,11 @@
 {
-  "checked_at_utc": "2026-12-21T20:17:24.874515+00:00",
+  "checked_at_utc": "2026-12-21T20:21:27.391894+00:00",
   "stage": "runtime_verified_publication_pending",
   "implementation_verified": true,
   "ready_to_submit": false,
   "pending": [
-    "Publicar repositorio público de GitHub"
+    "Publicar repositorio público de GitHub",
+    "Comprobar clonado desde el repositorio remoto"
   ],
   "python": "3.12.14",
   "unit_tests": {
@@ -14,7 +15,7 @@
     "failed": 0
   },
   "dependency_check": "pip check passed",
-  "secret_review": "59 public files scanned; private key and API_TOKEN absent; example values empty",
+  "secret_review": "Private .env excluded; example values empty; public files scanned without key or API_TOKEN.",
   "real_redis": {
     "verified": true,
     "checkpoint_reopen_resume": true,
@@ -47,5 +48,18 @@
   "paid_load_runs_this_stage": 3,
   "paid_tasks_this_stage": 15,
   "earlier_runs_note": "Primera: exportación 401. Segunda: polling HTTP mezclado con trazas. Tercera: corrida final con filtro verificado y evidencia completa.",
-  "clean_clone_install": "pending"
+  "clean_clone_install": {
+    "verified": true,
+    "source": "local git clone --no-hardlinks",
+    "tested_code_commit": "2fab767",
+    "fresh_virtualenv": true,
+    "private_env_copied": false,
+    "installed_with_constraints": true,
+    "tests_passed": 45,
+    "tests_skipped": 0,
+    "real_redis_included": true,
+    "pip_check": "passed",
+    "openai_generations": 0
+  },
+  "local_api_monitoring_project": "tp7-orquestador"
 }
