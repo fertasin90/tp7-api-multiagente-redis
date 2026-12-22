@@ -4,7 +4,10 @@ Pre-entrega 7 de AI Engineering. Expone el sistema multiagente del TP6 mediante
 FastAPI. Reutiliza supervisor, investigador, analista y fuentes ficticias de
 envíos en una carpeta independiente; no importa archivos del TP6 en ejecución.
 
-**Implementación y evidencia verificadas:** 45 pruebas aprobadas, Redis real,
+**Requisito obligatorio: Python 3.12 o superior. Python 3.11 no es compatible.**
+Se verificó con Python 3.12.14, versión indicada también en `.python-version`.
+
+**Implementación y evidencia verificadas:** 48 pruebas aprobadas, Redis real,
 API ejecutada desde Windows y Docker, cinco solicitudes OpenAI concurrentes y
 capturas reales de Phoenix. Falta publicar el repositorio público para entregar
 su enlace. Ver `evidence/estado_verificacion.json` y `screenshots/README.md`.
@@ -120,11 +123,30 @@ se ejecutan efectos secundarios. No hay aprobación automática en el worker.
 
 ## Preparación en Windows / VS Code
 
-Python 3.12 o superior. Abrir **TP7** como carpeta, con sus propios archivos.
+Abrir **TP7** como carpeta, con sus propios archivos. Comprobar la versión antes
+de instalar: el Python predeterminado de otra máquina puede ser 3.11.
 
 ```powershell
-python -m venv .venv
+py -3.12 --version
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe --version
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+`py -3.12` selecciona explícitamente una instalación de Python 3.12 en Windows.
+Si informa que no está instalada, instalar Python 3.12 o una versión posterior
+antes de crear la venv. Si se usa otra versión compatible, seleccionar su
+ejecutable explícitamente. Una venv creada con Python 3.11 debe reemplazarse por
+una nueva creada con el intérprete correcto; editar `requires-python` no corrige
+el entorno. La instalación estándar `python -m pip install -e .` también está
+soportada, ejecutándola desde TP7 con el Python de esa venv.
+
+En Linux/macOS, el equivalente con Python 3.12 instalado es:
+
+```bash
+python3.12 --version
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -c requirements-lock.txt -e .
 ```
 
 `pyproject.toml` es la fuente de dependencias directas. Para usar las versiones
@@ -319,10 +341,18 @@ Después de capturar la corrida final, la API local volvió al proyecto
 
 ## Pruebas automatizadas
 
+Las pruebas no requieren clave de OpenAI ni `.env`. La configuración de prueba
+usa un token ficticio y modelos dobles; nunca realiza llamadas pagas.
+
 ```powershell
+.\.venv\Scripts\python.exe --version
 .\.venv\Scripts\python.exe -m unittest discover -v
 .\.venv\Scripts\python.exe -m pip check
 ```
+
+Sin habilitar la integración de Redis, el resultado esperado es **47 pruebas
+aprobadas y 1 omitida**. La omisión se identifica explícitamente; para ejecutar
+las 48, iniciar Redis y usar las instrucciones de integración de esta sección.
 
 Las pruebas locales usan `fakeredis`, checkpoint en memoria y modelos dobles.
 Verifican API asíncrona, cinco workers sin bloquear, errores a FAILED, fuentes,
@@ -330,29 +360,66 @@ cálculos, contexto, transiciones concurrentes, aprobación, rechazo, idempotenc
 e instrumentación con un exportador de spans en memoria. No consumen OpenAI y
 **no prueban por sí solas la persistencia real de Redis ni el dashboard**.
 
-Verificación realizada: **45 pruebas aprobadas, sin omisiones**, habilitando
+Verificación realizada: **48 pruebas aprobadas, sin omisiones**, habilitando
 la integración con Redis real. `pip check` no encontró incompatibilidades.
+La suite ampliada pasó en Windows/Python 3.12.14 y en Linux dentro de Docker
+con Python 3.12.16. La ejecución de Linux se realizó con las claves vacías.
 También se construyó la imagen de la API y se ejecutó dentro de ella una tarea
 offline completa con Redis real. La suite y esa prueba de Docker no consumen IA;
 la corrida de carga marcada `--real` sí consume OpenAI.
 
 Se verificó además un `git clone` del repositorio local en una carpeta limpia,
 sin `.env` ni la venv original. Se creó otro entorno, se instalaron las
-dependencias con `requirements-lock.txt` y pasaron las mismas **45 pruebas**,
-incluida Redis real, junto con `pip check`. El código probado fue el commit
-`2fab767`; los cambios posteriores documentan la verificación y ordenan evidencia.
+dependencias con `requirements-lock.txt` y pasaron las **45 pruebas iniciales**,
+incluida Redis real, junto con `pip check` (commit `2fab767`). La suite actual
+agrega tres escenarios de conflictos del grafo y se vuelve a verificar antes
+de publicar. No se copian claves privadas al clon de comprobación.
 Una vez publicado, falta comprobar también el acceso al clon desde GitHub.
 
-Con Redis real levantado, ejecutar la integración adicional:
+Para ejecutar la suite completa, incluida la integración con Redis real:
 
 ```powershell
+docker compose -p tp7 up -d redis
 $env:RUN_REDIS_TESTS = "1"
-.\.venv\Scripts\python.exe -m unittest -v tests.test_redis_integration
+.\.venv\Scripts\python.exe -m unittest discover -v
 Remove-Item Env:RUN_REDIS_TESTS
 ```
 
-Esa prueba cierra y vuelve a abrir `AsyncRedisSaver`, recupera la pausa y
+La prueba de Redis incluida cierra y vuelve a abrir `AsyncRedisSaver`, recupera la pausa y
 reanuda una reserva con el mismo hilo. Sin el servicio se omite explícitamente.
+
+### Conflictos entre agentes y corrección antes de finalizar
+
+`tests/test_graph_conflicts.py` ejecuta el grafo completo y las herramientas de
+tarifas/cálculo reales con fallos inyectados deliberadamente en los resultados
+de los especialistas. El doble del modelo propone finalizar prematuramente;
+la rúbrica debe impedirlo. Son pruebas de regresión sin OpenAI, no evidencia de
+que un modelo real haya cometido esos errores durante la corrida de carga.
+
+| Conflicto forzado | Comportamiento comprobado |
+| --- | --- |
+| El investigador entrega una tarifa de un centavo que contradice la fuente. | El supervisor rechaza la finalización, devuelve feedback al investigador y solo termina después de recuperar las tarifas correctas y recalcular. |
+| El analista entrega un costo incorrecto y recomienda otra alternativa. | Se pide corregir el análisis antes de solicitar aprobación humana. Tras una aprobación externa simulada de test, solo se registra la reserva correcta. |
+| El investigador repite el resultado inconsistente. | Se agota el límite de revisiones y se cierra `INCOMPLETE`, sin reserva ni recomendación presentada como válida. |
+
+Para ejecutar solamente esos tres casos:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest -v tests.test_graph_conflicts
+```
+
+### Ejecución automática en GitHub Actions
+
+El workflow `.github/workflows/tests.yml` se dispara en cada push, pull request
+o ejecución manual. Prepara Python según `.python-version`, instala desde cero
+con las versiones de `requirements-lock.txt`, inicia Redis 8.2.1 y ejecuta la
+suite completa con `RUN_REDIS_TESTS=1`. También ejecuta `pip check`.
+
+No utiliza secretos de OpenAI ni necesita Phoenix para los tests: la prueba de
+instrumentación usa un exportador en memoria. Las capturas reales de Phoenix
+se incluyen por separado como evidencia de la corrida paga ya realizada.
+El resultado del workflow remoto se verificará después de publicar el repositorio;
+su archivo preparado no equivale a una ejecución aprobada en GitHub.
 
 ## Variables y persistencia
 
@@ -404,3 +471,5 @@ el job; un timeout puede tener consumo todavía no confirmado por el proveedor.
 - [OpenInference LangChain](https://github.com/Arize-ai/openinference/tree/main/python/instrumentation/openinference-instrumentation-langchain).
 - [Phoenix](https://github.com/Arize-ai/phoenix).
 - [Docker Desktop en Windows](https://docs.docker.com/desktop/setup/install/windows-install/).
+- [GitHub Actions: setup-python](https://github.com/actions/setup-python).
+- [GitHub Actions: checkout](https://github.com/actions/checkout).

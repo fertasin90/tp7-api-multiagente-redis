@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-21T20:21:27.391894+00:00",
+  "checked_at_utc": "2026-12-22T22:25:24.027466+00:00",
   "stage": "runtime_verified_publication_pending",
   "implementation_verified": true,
   "ready_to_submit": false,
@@ -9,8 +9,8 @@
   ],
   "python": "3.12.14",
   "unit_tests": {
-    "discovered": 45,
-    "passed": 45,
+    "discovered": 48,
+    "passed": 48,
     "skipped": 0,
     "failed": 0
   },
@@ -61,5 +61,31 @@
     "pip_check": "passed",
     "openai_generations": 0
   },
-  "local_api_monitoring_project": "tp7-orquestador"
+  "local_api_monitoring_project": "tp7-orquestador",
+  "feedback_tp6": {
+    "python_requirement": "Python >=3.12 explicit in README, pyproject and .python-version",
+    "new_graph_conflict_tests": 3,
+    "conflicts": [
+      "tarifa que contradice la fuente: correccion",
+      "analisis inconsistente antes de aprobacion: correccion",
+      "conflicto persistente: INCOMPLETE sin reserva"
+    ],
+    "windows": {
+      "python": "3.12.14",
+      "tests_passed": 48,
+      "real_redis": true,
+      "pip_check": "passed"
+    },
+    "linux_docker": {
+      "python": "3.12.16",
+      "tests_passed": 48,
+      "real_redis": true,
+      "pip_check": "passed",
+      "openai_key_present": false
+    },
+    "ci_workflow": ".github/workflows/tests.yml",
+    "ci_status": "prepared; remote execution pending publication",
+    "openai_generations": 0,
+    "production_graph_changed": false
+  }
 }
