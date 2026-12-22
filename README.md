@@ -372,8 +372,10 @@ Se verificó además un `git clone` del repositorio local en una carpeta limpia,
 sin `.env` ni la venv original. Se creó otro entorno, se instalaron las
 dependencias con `requirements-lock.txt` y pasaron las **45 pruebas iniciales**,
 incluida Redis real, junto con `pip check` (commit `2fab767`). La suite actual
-agrega tres escenarios de conflictos del grafo y se vuelve a verificar antes
-de publicar. No se copian claves privadas al clon de comprobación.
+agrega tres escenarios de conflictos del grafo. Después de agregarlos se
+actualizó ese clon, se verificó `pip install -c requirements-lock.txt -e .` y
+pasaron las **48 pruebas** con Redis real y `pip check` (commit `0242005`).
+No se copian claves privadas al clon de comprobación.
 Una vez publicado, falta comprobar también el acceso al clon desde GitHub.
 
 Para ejecutar la suite completa, incluida la integración con Redis real:
