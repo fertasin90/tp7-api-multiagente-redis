@@ -9,8 +9,11 @@ Se verificó con Python 3.12.14, versión indicada también en `.python-version`
 
 **Implementación y evidencia verificadas:** 48 pruebas aprobadas, Redis real,
 API ejecutada desde Windows y Docker, cinco solicitudes OpenAI concurrentes y
-capturas reales de Phoenix. Falta publicar el repositorio público para entregar
-su enlace. Ver `evidence/estado_verificacion.json` y `screenshots/README.md`.
+capturas reales de Phoenix. Repositorio público publicado, clonado sin
+credenciales y verificado con 48 pruebas aprobadas en GitHub Actions.
+Ver `evidence/estado_verificacion.json` y `screenshots/README.md`.
+
+Repositorio de entrega: [tp7-api-multiagente-redis](https://github.com/fertasin90/tp7-api-multiagente-redis).
 
 ## Qué cambia respecto del TP6
 
@@ -123,8 +126,16 @@ se ejecutan efectos secundarios. No hay aprobación automática en el worker.
 
 ## Preparación en Windows / VS Code
 
-Abrir **TP7** como carpeta, con sus propios archivos. Comprobar la versión antes
-de instalar: el Python predeterminado de otra máquina puede ser 3.11.
+Clonar y trabajar dentro de la carpeta del repositorio, llamada **TP7** en el
+entorno de desarrollo original:
+
+```powershell
+git clone https://github.com/fertasin90/tp7-api-multiagente-redis.git
+cd tp7-api-multiagente-redis
+```
+
+Comprobar la versión antes de instalar: el Python predeterminado de otra máquina
+puede ser 3.11.
 
 ```powershell
 py -3.12 --version
@@ -376,7 +387,8 @@ agrega tres escenarios de conflictos del grafo. Después de agregarlos se
 actualizó ese clon, se verificó `pip install -c requirements-lock.txt -e .` y
 pasaron las **48 pruebas** con Redis real y `pip check` (commit `0242005`).
 No se copian claves privadas al clon de comprobación.
-Una vez publicado, falta comprobar también el acceso al clon desde GitHub.
+También se verificó un clon anónimo desde el repositorio público de GitHub,
+sin `.env` ni `.venv`, con los archivos y las cuatro capturas de la entrega.
 
 Para ejecutar la suite completa, incluida la integración con Redis real:
 
@@ -420,8 +432,10 @@ suite completa con `RUN_REDIS_TESTS=1`. También ejecuta `pip check`.
 No utiliza secretos de OpenAI ni necesita Phoenix para los tests: la prueba de
 instrumentación usa un exportador en memoria. Las capturas reales de Phoenix
 se incluyen por separado como evidencia de la corrida paga ya realizada.
-El resultado del workflow remoto se verificará después de publicar el repositorio;
-su archivo preparado no equivale a una ejecución aprobada en GitHub.
+La [primera ejecución remota verificada](https://github.com/fertasin90/tp7-api-multiagente-redis/actions/runs/51186848635)
+instaló el proyecto desde cero con Python 3.12.14, pasó `pip check` y aprobó las
+48 pruebas, incluida Redis real, sin API key. Las ejecuciones posteriores se
+pueden consultar en la [pestaña Actions](https://github.com/fertasin90/tp7-api-multiagente-redis/actions).
 
 ## Variables y persistencia
 

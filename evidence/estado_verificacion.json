@@ -1,13 +1,9 @@
 {
-  "checked_at_utc": "2026-12-22T22:27:10.741892+00:00",
-  "stage": "runtime_verified_publication_pending",
+  "checked_at_utc": "2026-12-22T22:32:50.402291+00:00",
+  "stage": "published_verified",
   "implementation_verified": true,
-  "ready_to_submit": false,
-  "pending": [
-    "Publicar repositorio público de GitHub",
-    "Comprobar clonado desde el repositorio remoto",
-    "Verificar primera ejecución de GitHub Actions"
-  ],
+  "ready_to_submit": true,
+  "pending": [],
   "python": "3.12.14",
   "unit_tests": {
     "discovered": 48,
@@ -16,7 +12,7 @@
     "failed": 0
   },
   "dependency_check": "pip check passed",
-  "secret_review": "Private .env excluded; example values empty; public files scanned without key or API_TOKEN.",
+  "secret_review": "Current files and all 68 Git file objects before initial push scanned: private key and API_TOKEN absent; .env excluded; example values empty.",
   "real_redis": {
     "verified": true,
     "checkpoint_reopen_resume": true,
@@ -85,7 +81,7 @@
       "openai_key_present": false
     },
     "ci_workflow": ".github/workflows/tests.yml",
-    "ci_status": "prepared; remote execution pending publication",
+    "ci_status": "passed in GitHub Actions; 48 tests with real Redis and no API key",
     "openai_generations": 0,
     "production_graph_changed": false,
     "clone_recheck": {
@@ -99,5 +95,40 @@
       "openai_key_present": false,
       "environment": "isolated virtualenv created for the original clean-clone verification"
     }
+  },
+  "public_repository": {
+    "url": "https://github.com/fertasin90/tp7-api-multiagente-redis",
+    "visibility": "public",
+    "default_branch": "main",
+    "anonymous_clone_verified": true,
+    "initial_verified_commit": "66874828f5080d2a5c31eaa680fba2ad9d6f20c6",
+    "tracked_files_at_initial_verification": 60,
+    "screenshots_verified": 4,
+    "private_env_absent": true,
+    "venv_absent": true,
+    "internal_document_links_verified": true
+  },
+  "github_actions": {
+    "workflow": "Pruebas TP7",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 51186848635,
+    "job_id": 158095522576,
+    "run_url": "https://github.com/fertasin90/tp7-api-multiagente-redis/actions/runs/51186848635",
+    "tested_commit": "66874828f5080d2a5c31eaa680fba2ad9d6f20c6",
+    "python": "3.12.14",
+    "fresh_install": true,
+    "pip_check": "passed",
+    "tests_passed": 48,
+    "tests_skipped": 0,
+    "real_redis_included": true,
+    "openai_key_present": false,
+    "openai_generations": 0,
+    "verified_log_excerpt": [
+      "Python 3.12.14",
+      "No broken requirements found.",
+      "Ran 48 tests in 1.669s",
+      "OK"
+    ]
   }
 }
